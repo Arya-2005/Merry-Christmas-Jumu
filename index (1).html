@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas, my Love</title>
+<meta name="claude:search" content="An animated Christmas card. A couple skates on a rooftop ice rink in a city at night, with a black cat watching, fireworks, snowfall, a glowing Christmas tree and a golden pixel message. Drawn in a text-character pixel art style.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#000;--gold:#ffd45e;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center}
+canvas{display:block;width:min(100%,calc(72vh * .8));aspect-ratio:4/5;image-rendering:pixelated}
+p{font:600 clamp(16px,min(4.6vw,2.8vh),26px)/1.45 'Pixelify Sans',monospace;color:var(--gold);text-align:center;max-width:30em;margin:2vh 16px 0;text-shadow:0 0 6px #ffae00,0 0 18px #c77700,2px 2px 0 #4a2c00}
+</style></head><body>
+<canvas id="c" width="720" height="900" role="img" aria-label="A couple skating on a rooftop rink at night beside a glowing Christmas tree as snow falls"></canvas>
+<p>Merry Christmas My Dear Bhuplu. You are the Best Gift I could've ever Hoped for.<br>I Love You. -Aalu</p>
+<script>
+const W=720,H=900,TAU=Math.PI*2,cv=document.getElementById('c'),out=cv.getContext('2d');
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const low=mk(180,150),g=low.getContext('2d'),art=mk(W,H),a=art.getContext('2d');
+// character mask, the text-art texture of the video
+const mask=mk(W,H),m=mask.getContext('2d');m.font='bold 7px monospace';m.textBaseline='top';m.fillStyle='#fff';
+for(let y=0;y<H;y+=6)for(let x=0;x<W;x+=4)m.fillText('[]@#XTo%=|'[rnd()*10|0],x,y);
+const poly=(c,p,col)=>{c.fillStyle=col;c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.fill()};
+const oval=(c,x,y,rx,ry,col)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fill()};
+const box=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+// static city
+const bg=mk(W,H),b=bg.getContext('2d');box(b,0,0,W,H,'#020207');
+const layer=(base,minH,maxH,col,lit)=>{for(let x=-10;x<W;){const w=24+rnd()*46,h=minH+rnd()*(maxH-minH),y=base-h;box(b,x,y,w,h,col);box(b,x,y,w,3,'#565078');
+for(let j=y+8;j<base-6;j+=12)for(let i=x+5;i<x+w-6;i+=9)if(rnd()<lit)box(b,i,j,4,6,['#ffd27a','#e8955a','#8fa8ff','#fff0c0'][rnd()*4|0]);x+=w+3}};
+layer(520,130,310,'#17142c',.22);layer(575,70,220,'#221b38',.3);layer(625,35,110,'#2d2240',.42);
+box(b,0,568,W,6,'#c98a58');box(b,0,618,W,282,'#3a2a3c');
+for(let y=624;y<900;y+=14)for(let x=(y%28?0:-18);x<W;x+=38)box(b,x,y,33,10,rnd()<.5?'#4a3246':'#33283e');
+function skater(c,x,y,s,her,face,t){c.save();c.translate(x,y);c.scale(s*face,s);
+const sw=Math.sin(t*5+(her?0:2))*7;
+c.strokeStyle=her?'#2a1014':'#050508';c.lineWidth=6;c.beginPath();c.moveTo(-4,-42);c.lineTo(-9-sw,-4);c.moveTo(4,-42);c.lineTo(9+sw,-4);c.stroke();
+box(c,-17-sw,-4,17,4,'#e8eeff');box(c,1+sw,-4,17,4,'#e8eeff');
+if(her){const f=30+Math.abs(Math.sin(t*1.7))*20;
+poly(c,[[-8,-84],[8,-84],[f*.8,-30],[0,-23],[-f,-32]],'#d81624');
+poly(c,[[-9,-96],[9,-96],[7,-74],[-7,-74]],'#f02634');
+oval(c,0,-107,9,10,'#e9b49a');oval(c,-3,-111,12,10,'#2b0d0c');oval(c,-11,-101,6,13,'#2b0d0c')}
+else{const f=20+Math.abs(Math.sin(t*1.7+1))*20;
+poly(c,[[-13,-100],[13,-100],[14,-48],[10,-24],[-f,-27],[-12,-60]],'#07070c');c.strokeStyle='#b8c4ee';c.lineWidth=3;c.stroke();
+oval(c,0,-112,9,10,'#caa08a');oval(c,0,-117,11,8,'#08080b')}
+c.strokeStyle=her?'#e9b49a':'#0b0b12';c.lineWidth=6;c.beginPath();c.moveTo(4,-90);c.lineTo(22,-80);c.lineTo(34,-86);c.stroke();c.restore()}
+const lights=[];for(let i=0;i<70;i++){const k=Math.sqrt(rnd());lights.push([(rnd()-.5)*150*k,-250+k*230,rnd()*TAU,['#ffd45e','#ff4a4a','#6fd0ff','#fff'][i%4]])}
+function tree(c,t){c.save();c.translate(628,648);box(c,-9,-20,18,26,'#5a3418');
+for(let i=0;i<4;i++){const y=-20-i*52,w=86-i*15;poly(c,[[-w,y],[0,y-100],[w,y]],i%2?'#1f7a3d':'#155f31')}
+for(const[x,y,p,col]of lights)oval(c,x,y,5,5,Math.sin(t*3+p)>-.4?col:'#6b5a20');
+const s=[];for(let i=0;i<10;i++){const r=i%2?9:23,n=i*TAU/10-TAU/4;s.push([Math.cos(n)*r,-278+Math.sin(n)*r])}poly(c,s,'#ffe36b');c.restore()}
+function cat(c,t){c.strokeStyle='#050507';c.lineWidth=11;c.lineCap='round';c.beginPath();c.moveTo(105,862);c.quadraticCurveTo(155,870,148+Math.sin(t*2)*12,825);c.stroke();
+oval(c,78,832,36,45,'#050507');oval(c,76,772,27,24,'#050507');
+poly(c,[[50,768],[53,732],[74,753]],'#050507');poly(c,[[80,752],[101,732],[102,768]],'#050507');box(c,55,791,43,8,'#d8202c');oval(c,77,802,5,5,'#ffd45e')}
+const fw=['255,190,90','190,110,255','255,75,75','255,225,140'];
+function fireworks(c,t){for(let k=0;k<3;k++){const q=t/2.6+k/3,n=Math.floor(q),p=q-n,x=[500,110,610,390][(n+k)%4],y=130+((n*53+k*97)%130),col=fw[(n+k)%4];
+for(let i=0;i<64;i++){const an=i*2.4,r=(35+(i%8)*14)*(1-Math.pow(1-p,3));box(c,x+Math.cos(an)*r,y+Math.sin(an)*r+p*p*45,7,7,`rgba(${col},${1-p*p})`)}}}
+function scene(t){const c=g;c.setTransform(.25,0,0,1/6,0,0);c.drawImage(bg,0,0);
+for(let i=0;i<90;i++)box(c,(i*137)%W,(i*71)%320,4,6,`rgba(220,225,255,${.4+.4*Math.sin(t*2+i)})`);
+oval(c,180,150,56,56,'#e9e4dc');oval(c,165,135,14,14,'#c9c4c4');oval(c,200,170,10,10,'#c9c4c4');
+fireworks(c,t);tree(c,t);
+oval(c,360,752,352,132,'#b9b6c4');oval(c,360,754,336,118,'#24304f');oval(c,360,758,324,108,'#3f6da6');
+c.save();c.beginPath();c.ellipse(360,758,324,108,0,0,TAU);c.clip();
+for(let y=656;y<870;y+=12)box(c,0,y,W,5,'rgba(130,180,230,.35)');
+['255,200,120','240,110,160','170,120,255'].forEach((col,i)=>oval(c,360+Math.sin(t*.4+i*2)*200,715+i*55,130,15,`rgba(${col},.45)`));
+c.restore();
+for(let x=20;x<W;x+=34){const d=(x-360)/350,y=752-132*Math.sqrt(Math.max(0,1-d*d));box(c,x,y-24,5,26,'#8d879c')}
+box(c,0,884,W,16,'#b5794e');cat(c,t)}
+// dancers live on their own sharper layer, above the rink, so nothing can cut them off
+const couple=mk(360,450),d=couple.getContext('2d');
+function dance(t){d.setTransform(1,0,0,1,0,0);d.clearRect(0,0,360,450);d.setTransform(.5,0,0,.5,0,0);
+const u=t*.42,cx=370+Math.sin(u)*175,cy=775+Math.cos(u)*35,sc=1.05+(cy-775)/400,sway=Math.abs(Math.sin(t*1.5))*9;
+const pair=[[true,cx-(34+sway)*sc,1],[false,cx+(34+sway)*sc,-1]];
+d.save();d.beginPath();d.ellipse(360,758,324,108,0,0,TAU);d.clip();d.globalAlpha=.3;
+for(const[her,x,f]of pair){d.save();d.translate(0,cy*1.6);d.scale(1,-.6);skater(d,x,0,sc,her,f,t);d.restore()}
+d.restore();for(const[her,x,f]of pair)skater(d,x,cy,sc,her,f,t)}
+// snowfall over the whole page: near flakes are bigger and faster
+const sky=document.createElement('canvas'),sn=sky.getContext('2d');sky.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none';document.body.appendChild(sky);
+const flakes=Array.from({length:320},(_,i)=>{const z=i%8?(i%3?.35:.6):1;return[rnd(),rnd(),z,rnd()*TAU]});
+function snow(t){const w=innerWidth,h=innerHeight;if(sky.width!==w||sky.height!==h){sky.width=w;sky.height=h}sn.clearRect(0,0,w,h);
+for(const[x,y,z,p]of flakes)oval(sn,(x*w+Math.sin(t*.8+p)*22*z+t*6*z)%w,(y*h+t*(20+70*z))%h,.6+2.8*z,.6+2.8*z,`rgba(255,255,255,${.45+.5*z})`)}
+function frame(ms){const t=ms/1000;scene(t);
+a.globalCompositeOperation='source-over';a.imageSmoothingEnabled=false;a.drawImage(low,0,0,W,H);
+a.globalCompositeOperation='destination-in';a.drawImage(mask,0,0);
+box(out,0,0,W,H,'#000');out.imageSmoothingEnabled=false;
+out.globalAlpha=.5;out.drawImage(low,0,0,W,H);out.globalAlpha=1;out.drawImage(art,0,0);
+dance(t);out.drawImage(couple,0,0,W,H);
+out.globalCompositeOperation='lighter';
+for(const[x,y,r,col]of[[628,500,170,'255,180,60'],[628,370,60,'255,230,120'],[180,150,120,'150,150,190']]){const gr=out.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${col},${.26+.06*Math.sin(t*2)})`);gr.addColorStop(1,`rgba(${col},0)`);oval(out,x,y,r,r,gr)}
+for(const[x,y,p]of lights)if(Math.sin(t*3+p)>.5)box(out,626+x,646+y,4,4,'#fff3b0');
+out.globalCompositeOperation='source-over';
+snow(t);
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>
